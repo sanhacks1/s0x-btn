@@ -1,0 +1,15 @@
+name: on-deployment-status
+on: deployment_status
+permissions:
+  contents: read
+jobs:
+  e2e:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: show
+        env:
+          URL: ${{ github.event.deployment_status.environment_url }}
+          CREATOR: ${{ github.event.deployment_status.creator.login }}
+          HAS_SECRET: ${{ secrets.S0X_PROD_CANARY != '' }}
+        run: echo "S0X_DS_TRIGGER url=$URL creator=$CREATOR secret_available=$HAS_SECRET"
